@@ -1,0 +1,95 @@
+name: Update formulas
+
+# Keeps Formula/*.rb at each tool's latest stable release.
+#   repository_dispatch: a tool's release workflow sends {tool, tag} right after
+#     it publishes. The fast path.
+#   workflow_dispatch: run by hand, for one tool and tag, or leave both blank to
+#     bring every tool to its latest.
+#   schedule: a daily catch-up for a dispatch that was missed.
+# This is not CI: it runs no tests.
+
+on:
+  repository_dispatch:
+    types: [release]
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: 'ccjin, cctao or ccwuji. Blank = all three.'
+        required: false
+        default: ''
+      tag:
+        description: 'Stable release tag (vMAJOR.MINOR.PATCH). Blank = latest.'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formulas
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+
+      - name: Update formulas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Untrusted inputs reach the script only as environment values and are
+          # checked here before use.
+          INPUT_TOOL: ${{ github.event.inputs.tool || github.event.client_payload.tool }}
+          INPUT_TAG: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
+        run: |
+          set -uo pipefail
+          repo_of() {
+            case "$1" in
+              ccjin) echo codedaptive/jin ;;
+              cctao) echo codedaptive/tao ;;
+              ccwuji) echo codedaptive/wuji ;;
+            esac
+          }
+          if [ -n "$INPUT_TOOL" ]; then
+            case "$INPUT_TOOL" in
+              ccjin|cctao|ccwuji) tools="$INPUT_TOOL" ;;
+              *) echo "::error::unknown tool '$INPUT_TOOL'"; exit 1 ;;
+            esac
+          else
+            tools="ccjin cctao ccwuji"
+          fi
+          if [ -n "$INPUT_TAG" ] && ! printf '%s' "$INPUT_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::'$INPUT_TAG' is not a stable tag (vMAJOR.MINOR.PATCH)"
+            exit 1
+          fi
+          failed=0
+          for tool in $tools; do
+            tag="$INPUT_TAG"
+            if [ -z "$tag" ]; then
+              # The latest published, non-pre-release release; a tool with no
+              # release yet is skipped.
+              tag="$(gh release view --repo "$(repo_of "$tool")" --json tagName --jq .tagName 2>/dev/null || true)"
+              if [ -z "$tag" ]; then echo "$tool: no release yet, skipped"; continue; fi
+            fi
+            if ! ./scripts/update-formula.sh "$tool" "$tag"; then
+              echo "::warning::$tool: could not update to $tag"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- Formula; then
+            echo "Formulas are current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula
+          git commit -m "formulas: update to the latest releases (automated)"
+          git push
