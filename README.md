@@ -5,6 +5,7 @@ The Homebrew tap for the Code Chi tools.
 ```bash
 brew install codedaptive/codechi/ccjin
 brew install codedaptive/codechi/cctao
+brew install codedaptive/codechi/ccting
 brew install codedaptive/codechi/ccwuji
 ```
 
@@ -12,6 +13,7 @@ brew install codedaptive/codechi/ccwuji
 |---|---|---|
 | `ccjin` | Code Chi Jin: runs a repository's tests and builds and keeps a receipt of each run | [codedaptive/jin](https://github.com/codedaptive/jin) |
 | `cctao` | Code Chi Tao: checks code against the rules a repository has chosen | [codedaptive/tao](https://github.com/codedaptive/tao) |
+| `ccting` | Code Chi Ting: code intelligence for a repository | [codedaptive/tessera](https://github.com/codedaptive/tessera) |
 | `ccwuji` | Code Chi Wuji: writes version-control history for agent teams, with plain git | [codedaptive/wuji](https://github.com/codedaptive/wuji) |
 
 Each formula installs the macOS or Linux archive from the tool's latest stable release.

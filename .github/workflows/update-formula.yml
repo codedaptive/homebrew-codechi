@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       tool:
-        description: 'ccjin, cctao or ccwuji. Blank = all three.'
+        description: 'ccjin, cctao, ccting or ccwuji. Blank = all four.'
         required: false
         default: ''
       tag:
@@ -50,16 +50,17 @@ jobs:
             case "$1" in
               ccjin) echo codedaptive/jin ;;
               cctao) echo codedaptive/tao ;;
+              ccting) echo codedaptive/tessera ;;
               ccwuji) echo codedaptive/wuji ;;
             esac
           }
           if [ -n "$INPUT_TOOL" ]; then
             case "$INPUT_TOOL" in
-              ccjin|cctao|ccwuji) tools="$INPUT_TOOL" ;;
+              ccjin|cctao|ccting|ccwuji) tools="$INPUT_TOOL" ;;
               *) echo "::error::unknown tool '$INPUT_TOOL'"; exit 1 ;;
             esac
           else
-            tools="ccjin cctao ccwuji"
+            tools="ccjin cctao ccting ccwuji"
           fi
           if [ -n "$INPUT_TAG" ] && ! printf '%s' "$INPUT_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo "::error::'$INPUT_TAG' is not a stable tag (vMAJOR.MINOR.PATCH)"

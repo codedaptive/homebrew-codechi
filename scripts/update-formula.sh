@@ -7,13 +7,13 @@
 #
 #   ./scripts/update-formula.sh ccwuji v0.9.2
 #
-# <tool> is ccjin, cctao or ccwuji. <tag> is a stable tag (vMAJOR.MINOR.PATCH);
+# <tool> is ccjin, cctao, ccting or ccwuji. <tag> is a stable tag (vMAJOR.MINOR.PATCH);
 # a tag with a qualifier is refused, because the tap carries stable releases only.
 # Needs curl and python3. Runs the same on macOS and Linux.
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then
-  echo "usage: $0 <ccjin|cctao|ccwuji> <vMAJOR.MINOR.PATCH>" >&2
+  echo "usage: $0 <ccjin|cctao|ccting|ccwuji> <vMAJOR.MINOR.PATCH>" >&2
   exit 2
 fi
 TOOL="$1"
@@ -22,6 +22,7 @@ TAG="$2"
 case "$TOOL" in
   ccjin)  REPO="codedaptive/jin" ;;
   cctao)  REPO="codedaptive/tao" ;;
+  ccting) REPO="codedaptive/tessera" ;;
   ccwuji) REPO="codedaptive/wuji" ;;
   *) echo "update-formula: unknown tool '$TOOL'" >&2; exit 2 ;;
 esac
