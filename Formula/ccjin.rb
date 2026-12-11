@@ -9,29 +9,29 @@ class Ccjin < Formula
   desc "Runs a repository's tests and builds and keeps a receipt of each run"
   homepage "https://github.com/codedaptive/jin"
   license "MIT"
-  version "0.5.6"
+  version "0.5.7"
 
   on_macos do
     on_arm do
       url "https://github.com/codedaptive/jin/releases/download/v#{version}/ccjin-v#{version}-macos-arm64.tar.gz"
-      sha256 "a9ae33edf7bcf90d0b02778b107aac91c035d29b1791a030d9b64914b188276a"
+      sha256 "bd1767793b41e6c363c38e3abe671661f7e9a322fd4410943054d124adee4e29"
     end
 
     on_intel do
       url "https://github.com/codedaptive/jin/releases/download/v#{version}/ccjin-v#{version}-macos-x86_64.tar.gz"
-      sha256 "d8f834209eebdffd08ff894d1fc3b3cc15e250c11e32769e31b7b4c639f35088"
+      sha256 "bdb0fcc689035c3c4b0bddea373a17569c83938b8047e645b4fa84d8c59662b0"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/codedaptive/jin/releases/download/v#{version}/ccjin-v#{version}-linux-x86_64.tar.gz"
-      sha256 "3e8462ca79d822a588332ad7768c0f9e5a7cf48f9c582412926bd92ea2ea87c4"
+      sha256 "825459be203051f0600f87140271934b3e0b7e05e295c26f8db3118144c870df"
     end
 
     on_arm do
       url "https://github.com/codedaptive/jin/releases/download/v#{version}/ccjin-v#{version}-linux-arm64.tar.gz"
-      sha256 "c3e9d06aa02e60dcc9c0a4af8171647e987c7e2cd9fc8198c528c60e1549457d"
+      sha256 "ab4c6f7fc8c885a5f6db01c97409cc0f9b7dc9d94fd05374b650d75a077d590f"
     end
   end
 
