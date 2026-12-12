@@ -9,29 +9,29 @@ class Ccting < Formula
   desc "Code intelligence for a repository: finds symbols, callers and what a change affects"
   homepage "https://github.com/codedaptive/tessera"
   license "MIT"
-  version "0.2.0"
+  version "1.0.0"
 
   on_macos do
     on_arm do
       url "https://github.com/codedaptive/tessera/releases/download/v#{version}/ccting-v#{version}-macos-arm64.tar.gz"
-      sha256 "73bf320806e279f64810e10e1efdf58b46c91ce9e667845bee210cc830813c3b"
+      sha256 "5e693354d15f1f7d011c2ddd1b0d5428ecbda6d8cf792c22980dcf14293395d7"
     end
 
     on_intel do
       url "https://github.com/codedaptive/tessera/releases/download/v#{version}/ccting-v#{version}-macos-x86_64.tar.gz"
-      sha256 "051b710da9bc7346bd1ef63468dc7da9eb0b8fbcc2b5fbfad9d7c2cb73f9bd2f"
+      sha256 "75bf301d2b7125c24f7f8843f2a82d2d4eced473775505492bef5d19bbd6de7a"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/codedaptive/tessera/releases/download/v#{version}/ccting-v#{version}-linux-x86_64.tar.gz"
-      sha256 "618e475a8f72f4d2e3a51c15c5e82e8b1fd4dc78fabb9034deda69e43303f1a1"
+      sha256 "513b437dc4bf837362db279e76eeeb58f4e13d5bd3180e074bf2587891ff4d93"
     end
 
     on_arm do
       url "https://github.com/codedaptive/tessera/releases/download/v#{version}/ccting-v#{version}-linux-arm64.tar.gz"
-      sha256 "6a6020f784a7c1c99725f49174480f9741d52036f309557c46e45286f720e3e8"
+      sha256 "7d3116d70a62da898b911c4b4c76f3f634f29e59874b68b90200f0799f0c04cc"
     end
   end
 
