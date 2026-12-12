@@ -9,29 +9,29 @@ class Cctao < Formula
   desc "Checks code against the rules a repository has chosen"
   homepage "https://github.com/codedaptive/tao"
   license "MIT"
-  version "0.7.5"
+  version "1.0.0"
 
   on_macos do
     on_arm do
       url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-macos-arm64.tar.gz"
-      sha256 "b1df872a4334adf5415d6592975391aa9b501837c238c511175da4652f5f5c13"
+      sha256 "657a3dd7352e97f7d543ed44197d018137a357b427f3e956a50d8ab5fc2553e0"
     end
 
     on_intel do
       url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-macos-x86_64.tar.gz"
-      sha256 "68df628a04857815262fa2f40dc778f884bde95185e4d2d8e86cbb4e5f4daf3f"
+      sha256 "e875c3a6ce11a1cd3f9b57219a0f10483f99a8d64abd3f6e92074ed2d824fb1b"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-linux-x86_64.tar.gz"
-      sha256 "73d1e83fafb12088a67c7f91a69f4c7de79b50ed93b22ad12416815493cefd3b"
+      sha256 "7098f7286afa2ff8cf0ef6ad97dedebd39bbb335db521f8dcdf5f1a769a7b577"
     end
 
     on_arm do
       url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-linux-arm64.tar.gz"
-      sha256 "3730dec7c96ccba8df652696ea316a121fab8527c407d13edd0ea6425346205f"
+      sha256 "3de0535efd4649a60af47b8f398b1e15826407c5cbfe305340d7b6c64486be9b"
     end
   end
 
