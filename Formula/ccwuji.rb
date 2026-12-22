@@ -9,29 +9,29 @@ class Ccwuji < Formula
   desc "Writes version-control history for agent teams, with plain git"
   homepage "https://github.com/codedaptive/wuji"
   license "MIT"
-  version "1.0.1"
+  version "1.3.0"
 
   on_macos do
     on_arm do
       url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-macos-arm64.tar.gz"
-      sha256 "200778c0b262fc9fb3d8d39516a3d9420830669b1ca127d2e6228a2717809197"
+      sha256 "e4046fcee6ee8e98b935342d7bbcd402994a7707701a40565f1742c9d061c116"
     end
 
     on_intel do
       url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-macos-x86_64.tar.gz"
-      sha256 "b51028439815306e86eeaf4b6ec1faafcb62ec52e8dd3328a745e8dfb0445650"
+      sha256 "d914e3dd53b7c7ddc0e745f7b9527fd8958e3305ddb679af3429cae1184e309e"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-linux-x86_64.tar.gz"
-      sha256 "279deb25173cae31cf03e21798584eba2e2f7658ceaece22bd81b42d04a52b7c"
+      sha256 "fb867d723d48ad25a895850bac3349bd1b21650db77dfb6b888304bceb90cb7e"
     end
 
     on_arm do
       url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-linux-arm64.tar.gz"
-      sha256 "fa2a3b89fed8f6d95639b99e01c61a191a7162c4e92f1a79eedc45a566d1c2ce"
+      sha256 "f5a0ec5b76940b3c56287bfd80c3edcf1b4ddd3136401ba6408020ff305f35ae"
     end
   end
 
