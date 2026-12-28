@@ -2,7 +2,7 @@
 #
 #   brew install codedaptive/codechi/ccwuji
 #
-# The version and the four sha256 lines are rewritten by scripts/update-formula.sh
+# The version and the three sha256 lines are rewritten by scripts/update-formula.sh
 # after each release. Do not edit them by hand.
 
 class Ccwuji < Formula
@@ -12,15 +12,9 @@ class Ccwuji < Formula
   version "1.3.1"
 
   on_macos do
-    on_arm do
-      url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-macos-arm64.tar.gz"
-      sha256 "c055fee1368ee90c96c8f25a483215348060ecf00112cf7b62d677eea16efcb8"
-    end
-
-    on_intel do
-      url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-macos-x86_64.tar.gz"
-      sha256 "d348bae097cb90ceeb4dcb5a80fba4f58d42984c33e4e78db54841c40f4e34d6"
-    end
+    depends_on arch: :arm64
+    url "https://github.com/codedaptive/wuji/releases/download/v#{version}/ccwuji-v#{version}-macos-arm64.tar.gz"
+    sha256 "c055fee1368ee90c96c8f25a483215348060ecf00112cf7b62d677eea16efcb8"
   end
 
   on_linux do

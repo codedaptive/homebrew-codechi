@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       tool:
-        description: 'ccjin, cctao, ccting or ccwuji. Blank = all four.'
+        description: 'ccjin, cctao, ccting, ccwuji or ccxiu. Blank = all five.'
         required: false
         default: ''
       tag:
@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
 
       - name: Update formulas
+        id: update
         env:
           GH_TOKEN: ${{ github.token }}
           # Untrusted inputs reach the script only as environment values and are
@@ -50,37 +51,42 @@ jobs:
             case "$1" in
               ccjin) echo codedaptive/jin ;;
               cctao) echo codedaptive/tao ;;
-              ccting) echo codedaptive/tessera ;;
+              ccting) echo codedaptive/ting ;;
               ccwuji) echo codedaptive/wuji ;;
+              ccxiu) echo codedaptive/xiu ;;
             esac
           }
           if [ -n "$INPUT_TOOL" ]; then
             case "$INPUT_TOOL" in
-              ccjin|cctao|ccting|ccwuji) tools="$INPUT_TOOL" ;;
+              ccjin|cctao|ccting|ccwuji|ccxiu) tools="$INPUT_TOOL" ;;
               *) echo "::error::unknown tool '$INPUT_TOOL'"; exit 1 ;;
             esac
           else
-            tools="ccjin cctao ccting ccwuji"
+            tools="ccjin cctao ccting ccwuji ccxiu"
           fi
           if [ -n "$INPUT_TAG" ] && ! printf '%s' "$INPUT_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
             echo "::error::'$INPUT_TAG' is not a stable tag (vMAJOR.MINOR.PATCH)"
             exit 1
           fi
+          if [ -n "$INPUT_TAG" ] && [ -z "$INPUT_TOOL" ]; then exit 2; fi
           failed=0
           for tool in $tools; do
             tag="$INPUT_TAG"
             if [ -z "$tag" ]; then
-              # The latest published, non-pre-release release; a tool with no
-              # release yet is skipped.
+              # Check the latest published stable release.
               tag="$(gh release view --repo "$(repo_of "$tool")" --json tagName --jq .tagName 2>/dev/null || true)"
-              if [ -z "$tag" ]; then echo "$tool: no release yet, skipped"; continue; fi
+              if [ -z "$tag" ]; then echo "::warning::$tool: latest release lookup failed"; failed=1; continue; fi
             fi
-            if ! ./scripts/update-formula.sh "$tool" "$tag"; then
+            if ./scripts/update-formula.sh "$tool" "$tag"; then
+              continue
+            elif [ "$?" = 3 ] && [ -z "$INPUT_TOOL" ]; then
+              echo "::warning::$tool $tag lacks a required archive. Keeping the existing version."
+            else
               echo "::warning::$tool: could not update to $tag"
               failed=1
             fi
           done
-          exit "$failed"
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push if changed
         run: |
@@ -94,3 +100,7 @@ jobs:
           git add Formula
           git commit -m "formulas: update to the latest releases (automated)"
           git push
+
+      - name: Report incomplete releases
+        if: steps.update.outputs.failed == '1'
+        run: exit 1

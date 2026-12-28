@@ -2,7 +2,7 @@
 #
 #   brew install codedaptive/codechi/cctao
 #
-# The version and the four sha256 lines are rewritten by scripts/update-formula.sh
+# The version and the three sha256 lines are rewritten by scripts/update-formula.sh
 # after each release. Do not edit them by hand.
 
 class Cctao < Formula
@@ -12,15 +12,9 @@ class Cctao < Formula
   version "1.1.1"
 
   on_macos do
-    on_arm do
-      url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-macos-arm64.tar.gz"
-      sha256 "20cc3ebe1345f6ca1c2771cb551c2ff3b3eb7ffa42422311981c718cf338cc9c"
-    end
-
-    on_intel do
-      url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-macos-x86_64.tar.gz"
-      sha256 "7bdd303fdc7c9f96dc8b86c6ddbebb511141ac08742da6a4a014a1cbfdcac955"
-    end
+    depends_on arch: :arm64
+    url "https://github.com/codedaptive/tao/releases/download/v#{version}/cctao-v#{version}-macos-arm64.tar.gz"
+    sha256 "20cc3ebe1345f6ca1c2771cb551c2ff3b3eb7ffa42422311981c718cf338cc9c"
   end
 
   on_linux do
