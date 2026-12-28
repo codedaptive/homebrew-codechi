@@ -33,8 +33,13 @@ def update(tool, tag):
     sums = subprocess.check_output(["curl", "-fsSL", "--retry", "2",
                                     f"{base}/{tag}/checksums.txt"], text=True).splitlines()
     result = original.replace(f'  version "{version[0]}"', f'  version "{tag[1:]}"')
+    binary = tool
+    if tool == "ccjin" and any(name.startswith("cjin-") for name in assets):
+        binary = "cjin"
+        result = result.replace("/ccjin-v#{version}", "/cjin-v#{version}")
+        result = result.replace('    bin.install "ccjin"', '    bin.install "cjin"\n    bin.install_symlink "cjin" => "ccjin"')
     for platform in PLATFORMS:
-        name = f"{tool}-{tag}-{platform}.tar.gz"
+        name = f"{binary}-{tag}-{platform}.tar.gz"
         if name not in assets:
             print(f"Missing archive {name}", file=sys.stderr)
             sys.exit(3)
