@@ -22,9 +22,9 @@ Check the packaged version with `brew info codedaptive/codechi/ccjin`. The tap m
 
 ## Release updates
 
-Each formula downloads an archive from a stable `vX.Y.Z` release. The repository default branch can advance independently. The release must include all three platform archives, each containing the named executable, and a `checksums.txt` matching the SHA-256 digests on GitHub.
+Each formula downloads an archive from a stable `vX.Y.Z` release. The repository default branch can advance independently. The release must include all three platform archives, each containing the named executable, and a Minisign-verified `checksums.txt` matching the SHA-256 digests on GitHub.
 
-The workflow handles release notifications and checks daily for missed updates. An incomplete release leaves the previous formula in place. Other tools can still update. Maintainers can run the same check locally with GitHub CLI, Python 3.9 or later and curl.
+The workflow handles release notifications and checks daily for missed updates. An incomplete release leaves the previous formula in place. Other tools can still update. Maintainers can run the same check locally with GitHub CLI, Python 3.9 or later, Minisign and curl.
 
 ```sh
 ./scripts/update-formula.sh ccwuji v1.3.1

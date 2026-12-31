@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 TOOLS = ("ccjin", "cctao", "ccting", "ccwuji", "ccxiu")
@@ -30,8 +31,15 @@ def update(tool, tag):
             "Expected a published stable release")
     assets = {a["name"]: a for a in release["assets"] if a["state"] == "uploaded"}
     base = f"https://github.com/{repo}/releases/download"
-    sums = subprocess.check_output(["curl", "-fsSL", "--retry", "2",
-                                    f"{base}/{tag}/checksums.txt"], text=True).splitlines()
+    with tempfile.TemporaryDirectory() as folder:
+        manifest = Path(folder) / "checksums.txt"
+        for name in ("checksums.txt", "checksums.txt.minisig"):
+            require(name in assets, f"Missing {name}")
+            subprocess.run(["curl", "-fsSL", "--retry", "2", "-o", str(Path(folder) / name),
+                            f"{base}/{tag}/{name}"], check=True)
+        key = Path(__file__).with_name("minisign.pub")
+        subprocess.run(["minisign", "-Vm", str(manifest), "-p", str(key)], check=True)
+        sums = manifest.read_text().splitlines()
     result = original.replace(f'  version "{version[0]}"', f'  version "{tag[1:]}"')
     binary = tool
     if tool == "ccjin" and any(name.startswith("cjin-") for name in assets):
